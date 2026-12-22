@@ -1,0 +1,126 @@
+[
+  {
+    "id": "soviet_dome",
+    "name": "苏系「锅盖头」",
+    "short_label": "苏/中锅盖头",
+    "tagline": "首上别硬赌，正对瞄驾驶员观察窗与首下，侧面打车轮上方弹药转盘",
+    "visual_cues": [
+      "低矮半球形或大倾角焊接炮塔，车身扁平紧凑",
+      "大倾角首上，高阶常覆满爆炸反应装甲（ERA）",
+      "炮塔顶部常见红外大灯或低矮双舱盖"
+    ],
+    "nations": ["USSR", "China"],
+    "svg_diagram": "soviet_dome",
+    "frontal_zones": [
+      { "zone": "首中（驾驶员观察窗）", "priority": "kill", "note": "复合甲与爆反的经典空窗，垂直击穿直通转盘" },
+      { "zone": "首下（LFP）", "priority": "kill", "note": "薄弱平直区，穿后直接引爆底层自动装弹机" },
+      { "zone": "炮塔环 / 炮盾根部", "priority": "disable", "note": "易废炮闩或卡死方向机，低阶平直脸颊可直接穿" },
+      { "zone": "炮塔正面弧面 / 首上爆反", "priority": "avoid", "note": "等效极高且大倾角易跳弹，带内衬车几乎无破片" }
+    ],
+    "side_kill_rule": "瞄准负重轮上方、车体中下部的自动装弹机转盘（或前中段乘员舱），最稳一发殉爆。",
+    "exceptions": ["t-90m", "t-80bvm", "is-3", "is-4m", "object-279"]
+  },
+  {
+    "id": "patton_magach",
+    "name": "巴顿 / 马加奇系",
+    "short_label": "巴顿/马加奇",
+    "tagline": "优先打硕大指挥官头包或首下平直区，中近距离可穿炮盾两侧",
+    "visual_cues": [
+      "圆润铸造船型车体与高耸的椭圆形炮塔",
+      "炮塔顶部明显凸起的指挥官观察塔（头包）",
+      "马加奇高阶型车体与炮塔挂满块状反应甲（Blazer ERA）"
+    ],
+    "nations": ["USA", "Israel", "Germany"],
+    "svg_diagram": "patton_magach",
+    "frontal_zones": [
+      { "zone": "指挥官观察塔（头包）", "priority": "kill", "note": "装药弹（APHE）绝佳入口，卖头也能直接秒炮塔乘员" },
+      { "zone": "首下平直区（LFP）", "priority": "kill", "note": "无大倾角加成，穿后直击车体乘员与前部弹药" },
+      { "zone": "炮盾两侧平直面", "priority": "disable", "note": "避开炮盾重叠区，打两侧可废炮手或炮闩" },
+      { "zone": "首上弧形中心 / 炮盾正中", "priority": "avoid", "note": "铸造曲面极易魔法跳弹或吃体积甲" }
+    ],
+    "side_kill_rule": "打炮塔下方战斗室中央偏前，一次清空炮手、装填手与车长；车体前侧也常有待发弹药。",
+    "exceptions": ["m48a1-m60", "t26e5", "merkava-mk2d"]
+  },
+  {
+    "id": "leopard1_family",
+    "name": "豹 1 系（高机动薄甲）",
+    "short_label": "豹1系",
+    "tagline": "放弃装甲换机动，正对直接抽首上或压炮塔正面，侧面极薄",
+    "visual_cues": [
+      "平直尖锐的大倾角首上，几乎没有厚重复合甲鼓包",
+      "狭长楔形或圆弧窄炮塔，尾部带长条储物篮",
+      "车身修长、履带侧裙很薄"
+    ],
+    "nations": ["Germany", "Italy", "France"],
+    "svg_diagram": "leopard1_family",
+    "frontal_zones": [
+      { "zone": "首上右侧（面对视角左侧）", "priority": "kill", "note": "装甲薄且后方紧贴主弹药架与驾驶员，一发入魂" },
+      { "zone": "炮塔正面脸颊", "priority": "kill", "note": "卖头也扛不住同权重穿深，直接打炮手侧" },
+      { "zone": "首下 / 炮盾", "priority": "disable", "note": "炮盾局部有重叠体积甲，尽量错开正中" }
+    ],
+    "side_kill_rule": "车体任意中前段皆可轻松击穿，优先打炮塔正下方战斗室或前部弹药架，避免只打中后部空发动机舱。",
+    "exceptions": ["leopard-1"]
+  },
+  {
+    "id": "british_mbt",
+    "name": "英系（百夫长 / 征服者 / 挑战者）",
+    "short_label": "英系主战",
+    "tagline": "炮塔铁头别硬刚，正对死磕首下弹药区，卖头转打炮闩与炮塔环",
+    "visual_cues": [
+      "炮塔正面极厚重（楔形复合甲或厚重铸造炮盾），俯角优秀",
+      "车体首下宽大且倾角平缓，常为整车最大破绽",
+      "车体两侧挂有厚重的金属侧裙"
+    ],
+    "nations": ["UK"],
+    "svg_diagram": "british_mbt",
+    "frontal_zones": [
+      { "zone": "首下（LFP）", "priority": "kill", "note": "英系祖传弱点，薄弱且后方常堆放发射药/弹药架" },
+      { "zone": "炮盾正中 / 主炮根部", "priority": "disable", "note": "卖头时唯一稳定突破口，先废炮闩再压制" },
+      { "zone": "炮塔环（颈部）", "priority": "disable", "note": "百夫长与挑战者颈部均较脆，可瘫痪炮塔" },
+      { "zone": "炮塔正面双颊", "priority": "avoid", "note": "同权重防护天花板，极难击穿" }
+    ],
+    "side_kill_rule": "打车体中部炮塔下方战斗室（弹药装药桶与乘员集中在此），穿后极易一发带走。",
+    "exceptions": ["churchill-vii", "centurion-conqueror", "challenger-2"]
+  },
+  {
+    "id": "nato_gen3_mbt",
+    "name": "三代北约主战（豹 2 / M1 系）",
+    "short_label": "三代北约主战",
+    "tagline": "炮塔脸颊无解，正对首选炮塔环、主炮根部炮闩或首下纵轴",
+    "visual_cues": [
+      "巨大楔形或方正复合甲炮塔，带长尾舱（泄压隔板弹药库）",
+      "首上大倾角、首下平直且与炮塔之间有明显颈部缝隙",
+      "顶配衍生型（Strv 122 / 2A7V）加装首上附加复合甲与防崩落内衬"
+    ],
+    "nations": ["Germany", "USA", "Sweden", "Japan", "France"],
+    "svg_diagram": "nato_gen3_mbt",
+    "frontal_zones": [
+      { "zone": "主炮根部 / 炮闩（Gun Mantlet）", "priority": "disable", "note": "最稳先手：直接废掉主炮和炮手，再从容补刀" },
+      { "zone": "窝弹区 / 炮塔环（Turret Ring）", "priority": "kill", "note": "M1 系核心大弱点，一发常顺带清炮手+车长" },
+      { "zone": "首下（LFP）", "priority": "kill", "note": "优先打乘员纵轴一侧，防被前置油箱/传动吸收弹片" },
+      { "zone": "炮塔正面楔形脸颊", "priority": "avoid", "note": "复合甲最厚区，几乎免疫同级 APFSDS" }
+    ],
+    "side_kill_rule": "优先打炮塔正下方战斗室中央清乘员；尾舱有防爆泄压板，单打尾舱只能烧弹药不会直接击毁。",
+    "exceptions": ["strv-122b-plus", "leopard-2a7v", "m1a2-sep", "leopard-2a4"]
+  },
+  {
+    "id": "special_exotic",
+    "name": "特殊异形车 / 重型堡垒",
+    "short_label": "异形重坦/特例",
+    "tagline": "常规规律失效，必须背缝隙/头包，打不穿立刻废炮管断履带绕侧",
+    "visual_cues": [
+      "非常规构型：四履带飞碟（279）、无炮塔重坦歼（T95/S坦）、超重堡垒（鼠式）",
+      "或特殊布局：前置发动机（梅卡瓦）、全向加厚二战重坦（虎王/巨无霸）",
+      "正面常规区域几乎全绿转红，容错极低"
+    ],
+    "nations": ["USSR", "USA", "Germany", "UK", "Sweden", "Israel"],
+    "svg_diagram": "special_exotic",
+    "frontal_zones": [
+      { "zone": "专属缝隙（机枪口 / 观察塔 / 炮盾垂直面）", "priority": "kill", "note": "点开对应单车卡确认精确像素点" },
+      { "zone": "主炮炮口制退器 / 炮管", "priority": "disable", "note": "兜底第一选择：先废火力再断履带" },
+      { "zone": "正面大面积主装甲", "priority": "avoid", "note": "盲目开火只会暴露位置并吃反手秒杀" }
+    ],
+    "side_kill_rule": "绕侧后先看发动机位置：常规车打战斗室中央；梅卡瓦等前置引擎车打车体中后部战斗室。",
+    "exceptions": ["m4a3e2-jumbo", "tiger-h1", "maus", "t95", "object-279", "strv-103", "merkava-mk2d"]
+  }
+]
