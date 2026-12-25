@@ -1,16 +1,22 @@
 {
   "meta": {
-    "schema_version": "1.0",
+    "schema_version": "1.1",
     "mode": "Ground RB",
     "last_br_sync": "2026-12",
-    "note": "权重为陆战历史模式（Ground RB）参考分房，顶级房已按当前版本解压至 13.3；若官方调整分房，可直接修改本文件 br_rb 字段。"
+    "note": "权重为陆战历史模式（Ground RB）参考分房，已收录 41 辆高频硬车并接入 14 张蓝图弱点定稿图；色标统一为 绿=必打高伤 / 黄=废炮或防坑 / 红=免疫别打。"
   },
   "vehicles": [
     {
       "id": "kv-1-zis5",
       "name_zh": "KV-1 (ZiS-5) / KV-1E",
       "name_en": "KV-1 (ZiS-5) / KV-1E",
-      "aliases": ["KV1", "KV-1", "克沃", "KV1E", "新手噩梦"],
+      "aliases": [
+        "KV1",
+        "KV-1",
+        "克沃",
+        "KV1E",
+        "新手噩梦"
+      ],
       "nation": "USSR",
       "br_rb": 4.7,
       "tier_band": "ww2",
@@ -22,13 +28,19 @@
       "side_oneshot": "炮塔下方车体中段垂直侧甲（KV-1E 注意避开炮塔附加装甲块）。",
       "fallback_combo": "打炮管 → 断履带 → 绕到正侧 90° 抽战斗室",
       "ammo_notes": "KV-1E 车体和炮塔有铆接附加装甲，低穿深炮弹切忌打铆钉覆盖区，瞄准炮盾下沿与观察窗。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "churchill-vii",
       "name_zh": "丘吉尔 VII",
       "name_en": "Churchill Mk VII",
-      "aliases": ["丘七", "丘吉尔", "硬壳", "Churchill 7"],
+      "aliases": [
+        "丘七",
+        "丘吉尔",
+        "硬壳",
+        "Churchill 7"
+      ],
       "nation": "UK",
       "br_rb": 4.7,
       "tier_band": "ww2",
@@ -40,13 +52,20 @@
       "side_oneshot": "前履带护板后方的垂直侧甲中段（95mm，必须接近 90° 正侧射入）。",
       "fallback_combo": "废炮管 → 断履带 → 绕后打引擎起火或正侧近距穿战斗室",
       "ammo_notes": "火力偏弱但正面 152mm 极硬，切忌和它对炮消耗时间，废炮管后直接绕。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "panther-d",
       "name_zh": "黑豹 D / A / G",
       "name_en": "Panther D / A / G",
-      "aliases": ["黑豹", "豹D", "豹A", "豹G", "Panther"],
+      "aliases": [
+        "黑豹",
+        "豹D",
+        "豹A",
+        "豹G",
+        "Panther"
+      ],
       "nation": "Germany",
       "br_rb": 5.3,
       "tier_band": "ww2",
@@ -58,13 +77,20 @@
       "side_oneshot": "车体侧面极薄（40–50mm），打炮塔下方侧裙位置极易引爆两侧弹药架。",
       "fallback_combo": "打大号炮口制退器废炮管 → 绕侧（黑豹 D 炮塔转速极慢，近身绕侧基本无解）",
       "ammo_notes": "首下可穿但易被前方巨大变速箱吃掉全部弹片，优先打炮塔或侧面弹药架。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "is-1",
       "name_zh": "IS-1 / IS-2",
       "name_en": "IS-1 / IS-2",
-      "aliases": ["斯大林", "IS1", "IS2", "爱死1", "爱死2"],
+      "aliases": [
+        "斯大林",
+        "IS1",
+        "IS2",
+        "爱死1",
+        "爱死2"
+      ],
       "nation": "USSR",
       "br_rb": 5.7,
       "tier_band": "ww2",
@@ -76,13 +102,18 @@
       "side_oneshot": "车体中部炮塔下方垂直侧甲，避开履带上方大倾角弧面。",
       "fallback_combo": "IS-2 装填长达 20 秒以上，骗出一发后直接冲脸打炮塔脸颊或头包",
       "ammo_notes": "IS-1/2 早期型首中驾驶员观察窗区域平直易穿；IS-2 (1944) 首上改为大倾角，务必转打炮塔脸颊或首下。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "t-34-85",
       "name_zh": "T-34-85",
       "name_en": "T-34-85",
-      "aliases": ["T34", "3485", "谢尔曼杀手"],
+      "aliases": [
+        "T34",
+        "3485",
+        "谢尔曼杀手"
+      ],
       "nation": "USSR",
       "br_rb": 5.7,
       "tier_band": "ww2",
@@ -94,13 +125,20 @@
       "side_oneshot": "炮塔正下方油箱后方乘员舱，穿后内部空间紧凑基本一发团灭。",
       "fallback_combo": "打炮塔右侧（面对视角左侧）废炮手，或抽炮塔环同时废方向机与装填手",
       "ammo_notes": "车体前部油箱偶尔会莫名吸收碎片，瞄准炮塔环/炮塔脸颊击杀率最稳定。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "tiger-h1",
       "name_zh": "虎式 H1",
       "name_en": "Tiger H1",
-      "aliases": ["虎式", "虎H1", "老虎", "Tiger", "摆角虎"],
+      "aliases": [
+        "虎式",
+        "虎H1",
+        "老虎",
+        "Tiger",
+        "摆角虎"
+      ],
       "nation": "Germany",
       "br_rb": 5.7,
       "tier_band": "ww2",
@@ -112,13 +150,21 @@
       "side_oneshot": "履带上方车体垂直侧甲（82mm）或履带后方下部侧甲（62mm），内部常堆满弹药。",
       "fallback_combo": "废炮口制退器 → 打指挥官头包（虎 E 头包变矮，改打炮盾边缘或绕侧）",
       "ammo_notes": "虎 H1 的指挥官头包是 5.7 房最经典弱点，哪怕 75mm 装药弹打进去也能直接炸死炮塔三人。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "m4a3e2-jumbo",
       "name_zh": "巨无霸 M4A3E2 (75 / 76)",
       "name_en": "M4A3E2 Jumbo",
-      "aliases": ["巨无霸", "酱爆", "Jumbo", "小飞象", "75巨无霸", "76巨无霸"],
+      "aliases": [
+        "巨无霸",
+        "酱爆",
+        "Jumbo",
+        "小飞象",
+        "75巨无霸",
+        "76巨无霸"
+      ],
       "nation": "USA",
       "br_rb": 5.7,
       "tier_band": "ww2",
@@ -130,13 +176,18 @@
       "side_oneshot": "履带内侧下部 38mm 薄弱区，哪怕小角度也能碾压击穿直通战斗室。",
       "fallback_combo": "先打炮管 → 断履带 → 近身瞄机枪口或绕侧（注意草皮伪装，机枪口在首上斜板左下方）",
       "ammo_notes": "76 巨无霸在 6.3 权重，正面防护结构与 75 巨无霸完全一致，唯独主炮威胁高得多，必须先废炮管或稳穿机枪口。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "jagdpanther",
       "name_zh": "猎豹 G1",
       "name_en": "Jagdpanther G1",
-      "aliases": ["猎豹", "板砖豹", "Jagdpanther"],
+      "aliases": [
+        "猎豹",
+        "板砖豹",
+        "Jagdpanther"
+      ],
       "nation": "Germany",
       "br_rb": 6.3,
       "tier_band": "ww2",
@@ -148,13 +199,19 @@
       "side_oneshot": "车体中前部极薄侧甲（40mm），任意角度都能一发带走全部乘员。",
       "fallback_combo": "废炮管 → 断履带 → 绕侧（无炮塔且倒车慢，断腿即死）",
       "ammo_notes": "面对视角机枪口在车体左下方，打穿可直接秒杀车内半数乘员。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "t26e5",
       "name_zh": "T26E5（加厚潘兴）",
       "name_en": "T26E5",
-      "aliases": ["加厚潘兴", "铁王八潘兴", "E5", "潘兴"],
+      "aliases": [
+        "加厚潘兴",
+        "铁王八潘兴",
+        "E5",
+        "潘兴"
+      ],
       "nation": "USA",
       "br_rb": 6.7,
       "tier_band": "ww2",
@@ -166,13 +223,19 @@
       "side_oneshot": "炮塔下方战斗室垂直侧甲（76mm），弹药常堆在车体底部与战斗室两侧。",
       "fallback_combo": "废炮管 → 瞄机枪口或首下两侧边缘，切忌赌首上与炮盾",
       "ammo_notes": "6.7 房最被低估的硬骨头之一，外观酷似普通 M26 潘兴，看到厚重铸造炮盾和圆润首上立刻按硬车处理。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "ferdinand",
       "name_zh": "斐迪南 / 象式",
       "name_en": "Ferdinand / Elefant",
-      "aliases": ["斐迪南", "象式", "费迪南", "大铁盒"],
+      "aliases": [
+        "斐迪南",
+        "象式",
+        "费迪南",
+        "大铁盒"
+      ],
       "nation": "Germany",
       "br_rb": 6.7,
       "tier_band": "ww2",
@@ -184,13 +247,19 @@
       "side_oneshot": "战斗室后半段侧甲（80mm 垂直），内部弹药架密布，一发入魂。",
       "fallback_combo": "打炮管 → 打前部斜角肩部或断履带绕侧（注意电传动倒车飞快，务必先断腿）",
       "ammo_notes": "很多新手不知道它倒车极快，只废炮管不打履带容易让它倒回掩体修好。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "tiger-ii-h",
       "name_zh": "虎王 (H)",
       "name_en": "Tiger II (H)",
-      "aliases": ["虎王", "虎王H", "亨舍尔虎王", "KT"],
+      "aliases": [
+        "虎王",
+        "虎王H",
+        "亨舍尔虎王",
+        "KT"
+      ],
       "nation": "Germany",
       "br_rb": 6.7,
       "tier_band": "ww2",
@@ -202,13 +271,19 @@
       "side_oneshot": "炮塔侧面直通强制存放的尾舱待发弹药架，打中必殉爆！",
       "fallback_combo": "穿深不足 185mm 时：先废炮管 → 断履带 → 绕侧抽炮塔尾舱弹药",
       "ammo_notes": "虎王 (P) 保时捷炮塔脸颊仅 100mm 极脆；虎王 (H) 必须有 190mm+ 穿深或化学弹才能正穿炮塔脸颊。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "t29-t34",
       "name_zh": "T29 / T34（美系大头重坦）",
       "name_en": "T29 / T34",
-      "aliases": ["T29", "T34", "美系大头", "大头重坦"],
+      "aliases": [
+        "T29",
+        "T34",
+        "美系大头",
+        "大头重坦"
+      ],
       "nation": "USA",
       "br_rb": 6.7,
       "tier_band": "ww2",
@@ -220,13 +295,19 @@
       "side_oneshot": "车体中前段垂直侧甲，或炮塔后半段巨大尾舱弹药架。",
       "fallback_combo": "藏住首下就打炮管 → 绕侧抽大号炮塔尾舱",
       "ammo_notes": "T29 装填较快且带 APHE 毁伤恐怖，T34 用 120mm 实心弹；两车共用的核心弱点就是宽大的首下。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "t95",
       "name_zh": "T95（末日乌龟）",
       "name_en": "T95",
-      "aliases": ["乌龟", "末日乌龟", "海龟", "Doom Turtle"],
+      "aliases": [
+        "乌龟",
+        "末日乌龟",
+        "海龟",
+        "Doom Turtle"
+      ],
       "nation": "USA",
       "br_rb": 7.0,
       "tier_band": "heavy_early_coldwar",
@@ -238,13 +319,19 @@
       "side_oneshot": "绕到侧后方，打履带上方车体后半段战斗室垂直侧甲（避开前部厚重外履带）。",
       "fallback_combo": "废炮管 → 断履带 → 抽头包或绕后（时速仅 13km/h，断腿等于宣布死亡）",
       "ammo_notes": "正面对决时，用 APHE 打右侧（面对视角左侧）头包常可一发带走车内乘员；HEAT-FS 可直接穿正脸。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "is-3",
       "name_zh": "IS-3（箭簇首上重坦）",
       "name_en": "IS-3",
-      "aliases": ["IS3", "爱死3", "箭簇", "铁头娃"],
+      "aliases": [
+        "IS3",
+        "爱死3",
+        "箭簇",
+        "铁头娃"
+      ],
       "nation": "USSR",
       "br_rb": 7.3,
       "tier_band": "heavy_early_coldwar",
@@ -256,13 +343,20 @@
       "side_oneshot": "打负重轮上方垂直下侧甲（避开上部大倾角倾斜装甲，上部极易跳弹）。",
       "fallback_combo": "打炮口制退器废炮管 → 抽炮塔环窝弹区，或利用其 20 秒+ 装填冲脸绕侧",
       "ammo_notes": "实心弹/APDS 也可穿炮盾正上方极薄的 20mm 炮塔顶盖边缘（碾压机制）。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "centurion-conqueror",
       "name_zh": "百夫长 Mk 3 / 征服者",
       "name_en": "Centurion Mk 3 / Conqueror",
-      "aliases": ["百夫长", "百3", "征服者", "铁头英系", "Centurion"],
+      "aliases": [
+        "百夫长",
+        "百3",
+        "征服者",
+        "铁头英系",
+        "Centurion"
+      ],
       "nation": "UK",
       "br_rb": 7.7,
       "tier_band": "heavy_early_coldwar",
@@ -274,13 +368,19 @@
       "side_oneshot": "炮塔下方战斗室中央（避开仅打中附加侧裙边缘）。",
       "fallback_combo": "废炮管 → 抽首下弹药区（征服者装填慢，废炮或骗炮后压上很轻松）",
       "ammo_notes": "英系全线共用铁律：只要露出首下，优先打首下左侧（面对视角），极高概率直接炸弹药架。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "is-4m",
       "name_zh": "IS-4M",
       "name_en": "IS-4M",
-      "aliases": ["IS4", "IS4M", "爱死4", "四爷"],
+      "aliases": [
+        "IS4",
+        "IS4M",
+        "爱死4",
+        "四爷"
+      ],
       "nation": "USSR",
       "br_rb": 7.7,
       "tier_band": "heavy_early_coldwar",
@@ -292,13 +392,18 @@
       "side_oneshot": "侧面厚达 160mm 且带倾角，必须接近 90° 正侧瞄准负重轮上方垂直下半段，或绕到尾部打引擎/战斗室交界。",
       "fallback_combo": "废炮管 → 断履带 → 换破甲弹（HEAT-FS）或绕后近距垂直穿",
       "ammo_notes": "7.7 房对传统二战穿甲弹最绝望的堡垒，遇到它第一时间切化学弹或废炮管。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "is-6",
       "name_zh": "IS-6",
       "name_en": "IS-6",
-      "aliases": ["IS6", "爱死6", "六爷"],
+      "aliases": [
+        "IS6",
+        "爱死6",
+        "六爷"
+      ],
       "nation": "USSR",
       "br_rb": 7.7,
       "tier_band": "heavy_early_coldwar",
@@ -310,13 +415,19 @@
       "side_oneshot": "负重轮上方下侧垂直装甲（避开上部大倾角弹开区）。",
       "fallback_combo": "切 HEAT-FS 直接穿首上 / 动能弹则废炮管 → 抽炮塔顶包或绕侧下",
       "ammo_notes": "机动比 IS-3/IS-4M 快得多且装填更快，近身肉搏时别给它倒车甩炮的机会，先断炮或断腿。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "maus",
       "name_zh": "鼠式（Maus）",
       "name_en": "Maus",
-      "aliases": ["鼠式", "老鼠", "Maus", "百吨王"],
+      "aliases": [
+        "鼠式",
+        "老鼠",
+        "Maus",
+        "百吨王"
+      ],
       "nation": "Germany",
       "br_rb": 7.7,
       "tier_band": "heavy_early_coldwar",
@@ -328,13 +439,20 @@
       "side_oneshot": "车体侧面 185mm 同样很厚，必须 90° 垂直打炮塔下方中段（内有巨大弹药架，穿后必炸）或炮塔侧面尾舱。",
       "fallback_combo": "废双炮管 → 断履带 → 呼叫队友/用化学弹抽炮塔脸颊逐个清 6 名乘员",
       "ammo_notes": "鼠式有 6 名乘员且内部空间极大，打穿一次脸颊通常死不透，需补打另一侧脸颊或直接引爆炮塔下方/尾舱弹药。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "m48a1-m60",
       "name_zh": "M48A1 / M60（巴顿系标杆）",
       "name_en": "M48A1 / M60",
-      "aliases": ["巴顿", "M48", "M60", "马加奇", "Magach"],
+      "aliases": [
+        "巴顿",
+        "M48",
+        "M60",
+        "马加奇",
+        "Magach"
+      ],
       "nation": "USA",
       "br_rb": 7.7,
       "tier_band": "heavy_early_coldwar",
@@ -346,13 +464,18 @@
       "side_oneshot": "炮塔下方战斗室中央偏前，顺带引爆前侧弹药架。",
       "fallback_combo": "抽头包 → 若为无大头包改型（如部分马加奇），改打首下或炮闩",
       "ammo_notes": "船型铸造首上弧度大，近距垂直角度以下切忌乱打首上中央。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": "./images/arch-patton-magach.webp"
     },
     {
       "id": "object-268",
       "name_zh": "268 工程",
       "name_en": "Object 268",
-      "aliases": ["268", "268工程", "大喷子"],
+      "aliases": [
+        "268",
+        "268工程",
+        "大喷子"
+      ],
       "nation": "USSR",
       "br_rb": 7.0,
       "tier_band": "heavy_early_coldwar",
@@ -364,13 +487,19 @@
       "side_oneshot": "无炮塔结构，绕侧打战斗室中后段垂直侧甲直接清场。",
       "fallback_combo": "抽顶部测距仪包 / 废炮管 → 断履带绕侧",
       "ammo_notes": "注意它顶部带一挺 14.5mm 重机枪，轻坦绕侧时别被防空机枪扫死。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "leopard-1",
       "name_zh": "豹 1（Leopard I）",
       "name_en": "Leopard I",
-      "aliases": ["豹1", "豹I", "脆皮豹", "Leopard 1"],
+      "aliases": [
+        "豹1",
+        "豹I",
+        "脆皮豹",
+        "Leopard 1"
+      ],
       "nation": "Germany",
       "br_rb": 8.0,
       "tier_band": "heavy_early_coldwar",
@@ -382,13 +511,20 @@
       "side_oneshot": "车体前中段任意位置，优先前部弹药架或炮塔下方战斗室。",
       "fallback_combo": "首上左半边（面对视角）一发殉爆，避免打在炮盾正中吃体积甲",
       "ammo_notes": "豹 1 系全族（OF-40、AMX-30、STB-1 等）思路高度一致：火力机动强但装甲纸糊，先手开火打乘员/前弹药架即可。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": "./images/arch-leopard1.webp"
     },
     {
       "id": "t-54-series",
       "name_zh": "T-54 (1947 / 1949 / 1951)",
       "name_en": "T-54 (1949 / 1951)",
-      "aliases": ["T54", "59式", "五九", "锅盖头祖宗", "Type 59"],
+      "aliases": [
+        "T54",
+        "59式",
+        "五九",
+        "锅盖头祖宗",
+        "Type 59"
+      ],
       "nation": "USSR",
       "br_rb": 8.0,
       "tier_band": "heavy_early_coldwar",
@@ -400,13 +536,20 @@
       "side_oneshot": "车体前部右前方（面对车体左侧前段）藏有大型油箱弹药架，打中前中段极易殉爆。",
       "fallback_combo": "高穿深弹直接打面对视角首上左侧（油箱+弹药架纵轴一发带走）",
       "ammo_notes": "中系 59/69 式与 T-54/T-55 车体布局几乎完全一致，面对视角首上左侧始终是油箱弹药架致命区。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "strv-103",
       "name_zh": "Strv 103A / C（S 坦）",
       "name_en": "Strv 103A / 103C",
-      "aliases": ["S坦", "楔子", "门挡", "无头骑士", "103"],
+      "aliases": [
+        "S坦",
+        "楔子",
+        "门挡",
+        "无头骑士",
+        "103"
+      ],
       "nation": "Sweden",
       "br_rb": 8.0,
       "tier_band": "mid_coldwar",
@@ -418,13 +561,20 @@
       "side_oneshot": "侧面极薄，打车体中后段乘员与尾舱自动装弹机（前部全是发动机和油箱，别只打车头）。",
       "fallback_combo": "打首下/履带废机动（车体即炮塔，断腿就完全打不到你）→ 绕侧抽中后部",
       "ammo_notes": "单人也能开火和驾驶，千万别以为打死一人它就哑火；先瘫痪传动/履带，或直接烧死/绕侧清完。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": "./images/veh-strv103.webp"
     },
     {
       "id": "t-55am-1",
       "name_zh": "T-55AM-1 / AMD-1",
       "name_en": "T-55AM-1 / AMD-1",
-      "aliases": ["55AM", "眉毛55", "55AMD", "大眉毛", "次顶恶霸"],
+      "aliases": [
+        "55AM",
+        "眉毛55",
+        "55AMD",
+        "大眉毛",
+        "次顶恶霸"
+      ],
       "nation": "USSR",
       "br_rb": 8.7,
       "tier_band": "mid_coldwar",
@@ -436,13 +586,20 @@
       "side_oneshot": "车体前中段（前部油箱弹药架 + 炮塔下方战斗室），极易一发殉爆。",
       "fallback_combo": "换动能钢针打首下/炮闩；AMD-1 带主动防御（APS）会拦截慢速导弹，改用动能弹击杀",
       "ammo_notes": "8.7 房高频金币强车，切记不要用 HEAT-FS 打它正面附加复合甲区块。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "object-279",
       "name_zh": "279 工程（飞碟）",
       "name_en": "Object 279",
-      "aliases": ["279", "飞碟", "核战坦克", "外星车", "Object 279"],
+      "aliases": [
+        "279",
+        "飞碟",
+        "核战坦克",
+        "外星车",
+        "Object 279"
+      ],
       "nation": "USSR",
       "br_rb": 9.0,
       "tier_band": "mid_coldwar",
@@ -454,31 +611,43 @@
       "side_oneshot": "打四条履带上方、车体侧面正中偏后（炮塔正下方战斗室与弹药）。",
       "fallback_combo": "废炮管 → 抽炮塔环缝隙（用高穿深 APFSDS 垂直入射，避开大倾角边缘）",
       "ammo_notes": "9.0 房绝对的异形硬骨头，内部空间紧凑，只要能从炮塔环或正面中轴穿进去，基本一发清场。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "merkava-mk2d",
-      "name_zh": "梅卡瓦 Mk.2D / Mk.3",
-      "name_en": "Merkava Mk.2D / Mk.3",
-      "aliases": ["梅卡瓦", "梅卡瓦2D", "前置引擎", "以色列鞋拔子"],
+      "name_zh": "梅卡瓦 Mk.2B / 2D / Mk.3",
+      "name_en": "Merkava Mk.2B / 2D / Mk.3",
+      "aliases": [
+        "梅卡瓦",
+        "梅卡瓦2D",
+        "前置引擎",
+        "以色列鞋拔子"
+      ],
       "nation": "Israel",
       "br_rb": 9.7,
       "tier_band": "mid_coldwar",
       "archetype_id": "special_exotic",
       "threat_level": 2,
       "has_spall_liner": false,
-      "frontal_primary": "车体首上右侧（面对视角左侧，绕开前置发动机直通驾驶员与战斗室）或直接打炮塔环/炮闩",
-      "hulldown_or_angled": "正对打车体右侧（面对视角右侧）全被前置大发动机和油箱吸干！卖头时打窄炮塔正面炮闩或下方炮塔环。",
+      "frontal_primary": "瞄准视角右侧车体（穿驾驶员直通战斗室）或炮塔正中/座圈先废炮",
+      "hulldown_or_angled": "瞄准视角左侧车体是前置引擎黑洞（极易吃弹片不起致命伤），切勿盲打左侧；卖头直接抽炮塔正中废炮。",
       "side_oneshot": "严禁打车头！必须打车体中后部炮塔正下方战斗室，一发清空炮塔三人。",
       "fallback_combo": "正对打车体左侧（面对视角）或炮闩 → 绕侧打后半段战斗室",
       "ammo_notes": "全游戏最典型的前置发动机吸弹片车，打穿车体右边只会起火不会死人，反手就会被它秒杀。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": "./images/arch-special-exotic.webp"
     },
     {
       "id": "ztz96a-p",
       "name_zh": "ZTZ96A / ZTZ96A (P)",
       "name_en": "ZTZ96A (P)",
-      "aliases": ["96A", "96AP", "红眼96", "中系金币96"],
+      "aliases": [
+        "96A",
+        "96AP",
+        "红眼96",
+        "中系金币96"
+      ],
       "nation": "China",
       "br_rb": 10.3,
       "tier_band": "mid_coldwar",
@@ -490,13 +659,20 @@
       "side_oneshot": "负重轮上方车体中下部弹药转盘，一发必爆。",
       "fallback_combo": "打首下秒杀；藏住首下则废炮闩 → 绕侧打转盘",
       "ammo_notes": "96A (P) 的干扰机仅干扰老式线控导弹，常规 APFSDS 完全无视，照着首下和驾驶员窗打即可。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "t-72av-turms",
       "name_zh": "T-72AV (TURMS-T)",
       "name_en": "T-72AV (TURMS-T)",
-      "aliases": ["图尔姆斯", "TURMS", "72AV", "金币72", "叙利亚72"],
+      "aliases": [
+        "图尔姆斯",
+        "TURMS",
+        "72AV",
+        "金币72",
+        "叙利亚72"
+      ],
       "nation": "USSR",
       "br_rb": 10.3,
       "tier_band": "mid_coldwar",
@@ -508,13 +684,20 @@
       "side_oneshot": "车体中下部负重轮上方弹药转盘，基本百分百殉爆。",
       "fallback_combo": "废炮闩 → 断履带（-4km/h 倒车根本逃不掉）→ 补刀首下或侧面转盘",
       "ammo_notes": "10.3 房数量最多的金币车之一，倒车慢、炮塔转速一般，先手废炮闩后威胁瞬间归零。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "t-80ud-uk",
       "name_zh": "T-80UD / T-80UK",
       "name_en": "T-80UD / T-80UK",
-      "aliases": ["80UD", "80UK", "金币80", "联队80", "接触5"],
+      "aliases": [
+        "80UD",
+        "80UK",
+        "金币80",
+        "联队80",
+        "接触5"
+      ],
       "nation": "USSR",
       "br_rb": 10.3,
       "tier_band": "mid_coldwar",
@@ -526,13 +709,20 @@
       "side_oneshot": "负重轮上方车体中下部自动装弹机转盘（T-80 竖放药筒更易殉爆）。",
       "fallback_combo": "废炮闩 → 抽首下或绕侧（T-80UD 倒车仅 -4km/h，T-80UK 倒车 -11km/h 需注意补断履带）",
       "ammo_notes": "10.3 房的 T-80UD 拥有越级接触-5 重型爆反，必须严格按苏系三大经典弱点（首下/驾驶窗/炮闩）打。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "leopard-2a4",
       "name_zh": "豹 2A4（含 PzBtl 123）",
       "name_en": "Leopard 2A4 / PzBtl 123",
-      "aliases": ["2A4", "123", "伪装网豹", "金币豹2", "豹2A4"],
+      "aliases": [
+        "2A4",
+        "123",
+        "伪装网豹",
+        "金币豹2",
+        "豹2A4"
+      ],
       "nation": "Germany",
       "br_rb": 10.7,
       "tier_band": "mid_coldwar",
@@ -544,13 +734,20 @@
       "side_oneshot": "炮塔下方战斗室中央（一次清三人）；避免只打尾舱泄压弹药库。",
       "fallback_combo": "打首下右侧（面对视角）穿乘员纵轴 → 卖头则先废炮闩",
       "ammo_notes": "注意 PzBtl 123 挂有伪装网，别被遮挡轮廓迷惑，观瞄凹槽与炮闩位置和普通 2A4 完全一致。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": "./images/arch-nato-gen3.webp"
     },
     {
       "id": "m1a1-kvt",
       "name_zh": "M1A1 / M1 KVT",
       "name_en": "M1A1 / M1 KVT",
-      "aliases": ["艾布拉姆斯", "M1", "KVT", "假苏车", "美系次顶"],
+      "aliases": [
+        "艾布拉姆斯",
+        "M1",
+        "KVT",
+        "假苏车",
+        "美系次顶"
+      ],
       "nation": "USA",
       "br_rb": 10.7,
       "tier_band": "mid_coldwar",
@@ -562,13 +759,20 @@
       "side_oneshot": "炮塔正下方战斗室中央，避开单打尾舱泄压弹药库。",
       "fallback_combo": "无脑瞄准炮塔与车体接缝（炮塔环）→ 瘫痪火力后补刀首下",
       "ammo_notes": "M1 KVT 车体伪装成苏系外观，但核心弱点依然是纯正艾布拉姆斯的硕大炮塔环。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": "./images/veh-m1a2.webp"
     },
     {
       "id": "challenger-2",
       "name_zh": "挑战者 2 / 黑夜（Black Night）",
       "name_en": "Challenger 2 / Black Night",
-      "aliases": ["挑战者", "挑2", "黑夜", "铁头挑", "Chally 2"],
+      "aliases": [
+        "挑战者",
+        "挑2",
+        "黑夜",
+        "铁头挑",
+        "Chally 2"
+      ],
       "nation": "UK",
       "br_rb": 12.0,
       "tier_band": "top",
@@ -580,31 +784,43 @@
       "side_oneshot": "炮塔下方车体中部（发射药筒集中区），极易直接殉爆。",
       "fallback_combo": "废炮闩 → 补首下（挑 2 机动较慢，黑夜带 APS 会拦导弹，务必用 APFSDS 击杀）",
       "ammo_notes": "炮塔内衬可吸收部分破片，但首下无内衬保护，露首下时打穿极易引爆车体装药或一穿三。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": "./images/veh-challenger2.webp"
     },
     {
       "id": "ztz99a-vt4a1",
       "name_zh": "ZTZ99A / VT4A1",
       "name_en": "ZTZ99A / VT4A1",
-      "aliases": ["99A", "VT4", "中系顶级", "五对负重轮终极形态"],
+      "aliases": [
+        "99A",
+        "VT4",
+        "中系顶级",
+        "五对负重轮终极形态"
+      ],
       "nation": "China",
       "br_rb": 12.7,
       "tier_band": "top",
       "archetype_id": "soviet_dome",
       "threat_level": 2,
       "has_spall_liner": false,
-      "frontal_primary": "极其宽大的首下（LFP，直通转盘弹药架）或首中驾驶员观察窗",
+      "frontal_primary": "超高脆皮首下（LFP，必打穿转盘弹药架）或视角偏右驾驶员观察窗（注意与苏系中置不同！）",
       "hulldown_or_angled": "炮塔正面带重型爆反很硬，卖头时直接打主炮根部炮闩。",
       "side_oneshot": "负重轮上方车体中下部自动装弹机转盘。",
       "fallback_combo": "露首下直接秒 → 卖头先废炮闩再压上（99A 倒车极快，想留人务必补断履带）",
-      "ammo_notes": "99A 与传统苏系最大区别是倒车极快（-34km/h），废炮后如果没断腿它会瞬间缩回掩体。",
-      "svg_override": null
+      "ammo_notes": "99A 驾驶员在瞄准视角偏右而非中置，且倒车极快（-34km/h），废炮后想留人务必补断履带。",
+      "svg_override": null,
+      "image_url": "./images/veh-ztz99a.webp"
     },
     {
       "id": "t-90m",
       "name_zh": "T-90M（带防崩落内衬）",
       "name_en": "T-90M",
-      "aliases": ["90M", "T90M", "突破3", "内衬90"],
+      "aliases": [
+        "90M",
+        "T90M",
+        "突破3",
+        "内衬90"
+      ],
       "nation": "USSR",
       "br_rb": 13.0,
       "tier_band": "top",
@@ -616,13 +832,20 @@
       "side_oneshot": "低矮车体中下部负重轮上方直接穿自动装弹机转盘（避开只蹭到化石爆反侧裙）。",
       "fallback_combo": "废炮闩 → 断履带 → 绕侧直击底层弹药转盘（-4km/h 倒车极慢，断炮后极易收割）",
       "ammo_notes": "全车防崩落内衬导致“穿了只红不死”非常常见，切忌贪一发穿首上，稳废炮闩再补转盘。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "m1a2-sep",
       "name_zh": "M1A2 SEP / SEPv2",
       "name_en": "M1A2 SEP / SEPv2",
-      "aliases": ["SEP", "SEPv2", "M1A2", "大号艾布拉姆斯", "美系顶级"],
+      "aliases": [
+        "SEP",
+        "SEPv2",
+        "M1A2",
+        "大号艾布拉姆斯",
+        "美系顶级"
+      ],
       "nation": "USA",
       "br_rb": 13.3,
       "tier_band": "top",
@@ -634,13 +857,19 @@
       "side_oneshot": "炮塔正下方战斗室中央清三人；尾舱有泄压板，不要只打尾舱。",
       "fallback_combo": "先抽炮塔环废方向机与炮闩 → 补刀首下或侧面战斗室",
       "ammo_notes": "目前 M1A2 系列仍无防崩落内衬，只要精准打进炮塔环或首下，后效比内衬豹和 90M 脆得多。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": "./images/veh-m1a2.webp"
     },
     {
       "id": "t-80bvm",
       "name_zh": "T-80BVM",
       "name_en": "T-80BVM",
-      "aliases": ["BVM", "80BVM", "飞天锅盖头", "苏系顶级"],
+      "aliases": [
+        "BVM",
+        "80BVM",
+        "飞天锅盖头",
+        "苏系顶级"
+      ],
       "nation": "USSR",
       "br_rb": 13.3,
       "tier_band": "top",
@@ -652,13 +881,20 @@
       "side_oneshot": "车体中下部负重轮上方自动装弹机转盘（避开上方厚重侧裙挂袋，打低一点穿负重轮上方最稳）。",
       "fallback_combo": "废炮闩 → 断履带（机动极快，必须断腿）→ 补刀首下或侧面转盘",
       "ammo_notes": "虽无防崩落内衬，但化石爆反侧面挂袋经常魔法吞钢针，打侧面务必瞄准负重轮上方偏低位置。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": "./images/veh-t80bvm.webp"
     },
     {
       "id": "leopard-2a7v",
       "name_zh": "豹 2A7V / 2A7HU",
       "name_en": "Leopard 2A7V / 2A7HU",
-      "aliases": ["2A7", "2A7V", "2A7HU", "德系顶级", "内衬2A7"],
+      "aliases": [
+        "2A7",
+        "2A7V",
+        "2A7HU",
+        "德系顶级",
+        "内衬2A7"
+      ],
       "nation": "Germany",
       "br_rb": 13.3,
       "tier_band": "top",
@@ -670,13 +906,20 @@
       "side_oneshot": "炮塔下方战斗室中央（避开尾舱泄压板，由于有内衬，尽量瞄准乘员躯干直击）。",
       "fallback_combo": "废炮闩 → 断履带 → 绕侧补刀战斗室（或再抽一发首下右侧纵轴）",
       "ammo_notes": "顶级房综合生存性 T0 级别，切忌凭老经验打首上（首上已加厚），老实打炮闩或首下。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
     },
     {
       "id": "strv-122b-plus",
       "name_zh": "Strv 122A / 122B+",
       "name_en": "Strv 122A / 122B+",
-      "aliases": ["122", "122B+", "瑞典豹", "内衬豹", "顶级天花板"],
+      "aliases": [
+        "122",
+        "122B+",
+        "瑞典豹",
+        "内衬豹",
+        "顶级天花板"
+      ],
       "nation": "Sweden",
       "br_rb": 13.3,
       "tier_band": "top",
@@ -688,7 +931,83 @@
       "side_oneshot": "炮塔下方战斗室中央偏前（122B+ 侧面额外加厚复合装甲，避开边缘大角度斜射）。",
       "fallback_combo": "废炮闩 → 断履带 → 绕侧近距正侧穿战斗室",
       "ammo_notes": "全游戏公认的顶级房最硬主战之一；命中首下时破片受内衬压制极小，务必对准右侧乘员纵轴或先废炮再补刀。",
-      "svg_override": null
+      "svg_override": null,
+      "image_url": null
+    },
+    {
+      "id": "2s38",
+      "name_zh": "2S38 衍生物（次顶级无人炮塔）",
+      "name_en": "2S38 Derivatsiya-PVO",
+      "aliases": [
+        "2S38",
+        "衍生物",
+        "次顶毒瘤",
+        "无人炮塔",
+        "57机关炮"
+      ],
+      "nation": "USSR",
+      "br_rb": 10.3,
+      "tier_band": "mid_coldwar",
+      "archetype_id": "special_exotic",
+      "threat_level": 3,
+      "has_spall_liner": false,
+      "frontal_primary": "前车体横向一排（3 名乘员全坐在车体里！避开最前部油箱防吞片，别打太低）",
+      "hulldown_or_angled": "顶部是无人炮塔，打炮塔绝对杀不死人（顶多废炮）；若只露炮塔，先打炮管/炮根再拉近抽车体。",
+      "side_oneshot": "侧面抽中前车体（乘员 + 57mm 弹药架集中区）；车尾空旷与后置引擎别白打。",
+      "fallback_combo": "绝不把首发射在无人炮塔上 → 直接瞄前车体中上排一发清三人",
+      "ammo_notes": "10.3 房高频金币轻坦/防空车，最前部大油箱偶尔吞碎弹片，稍微抬高瞄前车体横向乘员带最稳。",
+      "svg_override": null,
+      "image_url": "./images/veh-2s38.webp"
+    },
+    {
+      "id": "leclerc",
+      "name_zh": "勒克莱尔（Leclerc 全系）",
+      "name_en": "Leclerc S1 / S2 / SXXI / AZUR",
+      "aliases": [
+        "勒克莱尔",
+        "法棍",
+        "法国顶级",
+        "Leclerc",
+        "5秒装填"
+      ],
+      "nation": "France",
+      "br_rb": 12.7,
+      "tier_band": "top",
+      "archetype_id": "nato_gen3_mbt",
+      "threat_level": 2,
+      "has_spall_liner": false,
+      "frontal_primary": "超大脆皮炮盾（直接废炮+穿车组）或瞄准视角右侧车体（穿驾驶员+车长，3 人车极易秒）",
+      "hulldown_or_angled": "炮塔仅外缘左右两块复合甲硬，卖头直接瞄准宽大的主炮炮盾正中即可稳定击穿废炮。",
+      "side_oneshot": "侧面抽车体中部（3 人车易秒），打炮塔尾舱自动装弹机有泄压隔板不一定会直接击毁。",
+      "fallback_combo": "优先抽超大炮盾废掉 5 秒自动装填火力 → 补视角右侧车体收割",
+      "ammo_notes": "瞄准视角左侧车体有前置油箱（可能爆也可能吞片），正面尽量打炮盾或视角右侧车体。",
+      "svg_override": null,
+      "image_url": "./images/veh-leclerc.webp"
+    },
+    {
+      "id": "type-10",
+      "name_zh": "10 式主战坦克（含 TKX）",
+      "name_en": "Type 10 / TKX",
+      "aliases": [
+        "10式",
+        "TKX",
+        "日系顶级",
+        "4秒装填",
+        "四秒真君"
+      ],
+      "nation": "Japan",
+      "br_rb": 12.7,
+      "tier_band": "top",
+      "archetype_id": "nato_gen3_mbt",
+      "threat_level": 3,
+      "has_spall_liner": false,
+      "frontal_primary": "超大炮盾/炮根（4 秒自动装填极危险，必先废炮！）或全脆皮首上首下（中置驾驶员+直通 3 人车组）",
+      "hulldown_or_angled": "炮塔仅最外侧边缘两小块硬，其余正面几乎全脆；对枪绝不能容错，第一发必须废炮或一发秒。",
+      "side_oneshot": "全车脆皮，直接打侧面中部战斗室一发秒杀（避开单打带泄压板的尾舱）。",
+      "fallback_combo": "先抽炮盾/首上正中（宁可打中轴清车组，也别让 4 秒装填打出第二发）",
+      "ammo_notes": "3 人车且正面防御薄弱，但 4 秒装填极致命；遭遇时直接瞄炮盾或首上正中，不要犹豫瞄边缘。",
+      "svg_override": null,
+      "image_url": "./images/veh-type10.webp"
     }
   ]
 }

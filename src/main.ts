@@ -1,7 +1,6 @@
 import './style.css';
 import archetypesRaw from './data/archetypes.json';
 import vehiclesRaw from './data/vehicles.json';
-import { renderArchetypeDiagram } from './components/diagrams';
 import type { Archetype, Vehicle, VehiclesDataset } from './types';
 
 const archetypes = archetypesRaw as Archetype[];
@@ -19,6 +18,8 @@ const NATION_LABELS: Record<string, string> = {
   UK: '英系',
   China: '中系',
   Sweden: '瑞系',
+  France: '法系',
+  Japan: '日系',
   Israel: '以系',
 };
 
@@ -29,6 +30,11 @@ const WT_BR_STEPS = [
 
 const BR_PRESETS = [5.3, 5.7, 6.7, 7.7, 8.7, 10.3, 12.0, 13.3];
 
+interface LightboxItem {
+  url: string;
+  title: string;
+}
+
 interface AppState {
   mode: 'lookup' | 'quiz';
   query: string;
@@ -37,8 +43,10 @@ interface AppState {
   archetypeFilter: string | null;
   onlySpallLiner: boolean;
   onlyHighThreat: boolean;
+  onlyWithBlueprint: boolean;
   activeArchetypeId: string;
   highlightVehicleId: string | null;
+  lightbox: LightboxItem | null;
   // Quiz state
   quizPool: Vehicle[];
   quizIndex: number;
@@ -55,8 +63,10 @@ const state: AppState = {
   archetypeFilter: null,
   onlySpallLiner: false,
   onlyHighThreat: false,
+  onlyWithBlueprint: false,
   activeArchetypeId: archetypes[0].id,
   highlightVehicleId: null,
+  lightbox: null,
   quizPool: [],
   quizIndex: 0,
   quizRevealed: false,
@@ -83,6 +93,7 @@ function getFilteredVehicles(): Vehicle[] {
       if (state.archetypeFilter && v.archetype_id !== state.archetypeFilter) return false;
       if (state.onlySpallLiner && !v.has_spall_liner) return false;
       if (state.onlyHighThreat && v.threat_level < 3) return false;
+      if (state.onlyWithBlueprint && !v.image_url) return false;
       if (q) {
         const hay = [
           v.name_zh,
@@ -143,7 +154,7 @@ function renderControlPanel(matchCount: number): string {
             class="search-input"
             type="text"
             value="${escapeHtml(state.query)}"
-            placeholder="输入车名或俗称秒查：巨无霸、虎王、锅盖头、279、鼠式、内衬豹、Strv 122..."
+            placeholder="输入车名或俗称秒查：2S38、勒克莱尔、10式、巨无霸、虎王、锅盖头、279、Strv 122..."
             autocomplete="off"
           />
           ${
@@ -178,7 +189,7 @@ function renderControlPanel(matchCount: number): string {
       </div>
 
       <div class="br-bar">
-        <span class="bar-label">敌方车系与标签</span>
+        <span class="bar-label">车系与快捷过滤</span>
         <div class="chip-group">
           ${Object.entries(NATION_LABELS)
             .map(
@@ -186,7 +197,8 @@ function renderControlPanel(matchCount: number): string {
                 `<button class="chip chip-accent ${state.nation === code ? 'active' : ''}" data-nation="${code}">${label}</button>`
             )
             .join('')}
-          <button class="chip chip-kill ${state.onlySpallLiner ? 'active' : ''}" data-action="toggle-spall">仅看防崩落内衬</button>
+          <button class="chip chip-green ${state.onlyWithBlueprint ? 'active' : ''}" data-action="toggle-blueprint">仅看带蓝图弱点图</button>
+          <button class="chip chip-red ${state.onlySpallLiner ? 'active' : ''}" data-action="toggle-spall">仅看防崩落内衬</button>
           <button class="chip ${state.onlyHighThreat ? 'active' : ''}" data-action="toggle-threat">仅看高威胁 ★★★</button>
           ${
             state.archetypeFilter
@@ -208,13 +220,13 @@ function renderControlPanel(matchCount: number): string {
 
 function renderArchetypesSection(): string {
   const active = ARCHETYPE_MAP.get(state.activeArchetypeId) ?? archetypes[0];
-  const zoneLabelMap = { kill: '首选', disable: '兜底', avoid: '避开' };
+  const zoneLabelMap = { kill: '绿·必打', disable: '黄·次选', avoid: '红·别打' };
 
   return `
     <section id="archetypes-section" aria-label="六大母型总纲">
       <div class="section-head">
-        <h2>第一层：六大「母型」通用规律</h2>
-        <span class="section-meta">先靠外观归类，覆盖 80% 常规对手</span>
+        <h2>第一层：六大「母型」通用规律与蓝图</h2>
+        <span class="section-meta">统一色标：绿 = 必打高伤 · 黄 = 先废炮/防坑 · 红 = 免疫别打</span>
       </div>
 
       <div class="archetype-tabs">
@@ -263,8 +275,29 @@ function renderArchetypesSection(): string {
             <button class="exception-btn" data-filter-arch="${active.id}">只看本母型全部单车</button>
           </div>
         </div>
-        <div>
-          ${renderArchetypeDiagram(active.svg_diagram)}
+
+        <div class="blueprint-stage">
+          <div
+            class="blueprint-frame"
+            role="button"
+            tabindex="0"
+            data-lightbox-url="${escapeHtml(active.image_url)}"
+            data-lightbox-title="${escapeHtml(active.name)} · 母型弱点蓝图"
+            title="点击放大查看高清蓝图"
+          >
+            <img
+              class="blueprint-img"
+              src="${escapeHtml(active.image_url)}"
+              alt="${escapeHtml(active.name)}弱点图"
+              loading="eager"
+            />
+            <span class="zoom-hint">点击放大原图</span>
+          </div>
+          <div class="diagram-legend">
+            <span class="legend-item"><i class="dot dot-kill"></i>绿：必打高伤 / 首选弱点</span>
+            <span class="legend-item"><i class="dot dot-disable"></i>黄：先废炮 / 次选 / 防坑</span>
+            <span class="legend-item"><i class="dot dot-avoid"></i>红：厚甲免疫 / 引擎或无人区</span>
+          </div>
         </div>
       </div>
     </section>
@@ -291,15 +324,38 @@ function renderVehicleCard(v: Vehicle): string {
         <span class="threat-stars" title="威胁度 ${v.threat_level}/3">${renderStars(v.threat_level)}</span>
         ${
           arch
-            ? `<button class="tag tag-arch" data-jump-arch="${arch.id}" title="查看所属母型图解">${escapeHtml(arch.short_label)}</button>`
+            ? `<button class="tag tag-arch" data-jump-arch="${arch.id}" title="查看所属母型蓝图">${escapeHtml(arch.short_label)}</button>`
             : ''
         }
         ${v.has_spall_liner ? `<span class="tag tag-spall">防崩落内衬</span>` : ''}
+        ${
+          v.image_url
+            ? `<button class="tag tag-blueprint" data-lightbox-url="${escapeHtml(v.image_url)}" data-lightbox-title="${escapeHtml(v.name_zh)} · 蓝图弱点图">含蓝图</button>`
+            : ''
+        }
       </div>
+
+      ${
+        v.image_url
+          ? `
+            <button
+              class="vcard-blueprint-btn"
+              data-lightbox-url="${escapeHtml(v.image_url)}"
+              data-lightbox-title="${escapeHtml(v.name_zh)} (BR ${v.br_rb.toFixed(1)}) · 正侧面蓝图弱点"
+            >
+              <img class="vcard-blueprint-thumb" src="${escapeHtml(v.image_url)}" alt="${escapeHtml(v.name_zh)}弱点蓝图缩略图" loading="lazy" />
+              <span class="vcard-blueprint-text">
+                <span class="vcard-blueprint-title">查看正/侧面高清蓝图弱点</span>
+                <span class="vcard-blueprint-sub">瞄准视角（敌车炮口正对你）· 点击全屏放大</span>
+              </span>
+            </button>
+          `
+          : ''
+      }
 
       <div class="combat-rows">
         <div class="combat-row row-primary">
-          <span class="combat-label">正对首选</span>${escapeHtml(v.frontal_primary)}
+          <span class="combat-label">正对必打</span>${escapeHtml(v.frontal_primary)}
         </div>
         <div class="combat-row row-angled">
           <span class="combat-label">卖头/摆角</span>${escapeHtml(v.hulldown_or_angled)}
@@ -338,6 +394,7 @@ function renderQuizView(): string {
 
   const arch = ARCHETYPE_MAP.get(current.archetype_id);
   const nationZh = NATION_LABELS[current.nation] ?? current.nation;
+  const blueprintUrl = current.image_url || arch?.image_url || null;
 
   return `
     <section class="quiz-shell" aria-label="排队 30 秒闪卡自测">
@@ -367,11 +424,30 @@ function renderQuizView(): string {
             `
             : `
               <div class="combat-rows" style="text-align:left; margin-top:16px;">
-                <div class="combat-row row-primary"><span class="combat-label">正对首选</span>${escapeHtml(current.frontal_primary)}</div>
+                <div class="combat-row row-primary"><span class="combat-label">正对必打</span>${escapeHtml(current.frontal_primary)}</div>
                 <div class="combat-row row-angled"><span class="combat-label">卖头/摆角</span>${escapeHtml(current.hulldown_or_angled)}</div>
                 <div class="combat-row row-side"><span class="combat-label">侧面一发</span>${escapeHtml(current.side_oneshot)}</div>
                 <div class="combat-row row-fallback"><span class="combat-label">兜底连招</span>${escapeHtml(current.fallback_combo)}</div>
               </div>
+              ${
+                blueprintUrl
+                  ? `
+                    <div style="margin-top:12px;">
+                      <button
+                        class="vcard-blueprint-btn"
+                        data-lightbox-url="${escapeHtml(blueprintUrl)}"
+                        data-lightbox-title="${escapeHtml(current.name_zh)} · 参考蓝图弱点"
+                      >
+                        <img class="vcard-blueprint-thumb" src="${escapeHtml(blueprintUrl)}" alt="参考蓝图" />
+                        <span class="vcard-blueprint-text">
+                          <span class="vcard-blueprint-title">核对${current.image_url ? '单车' : '所属母型'}蓝图弱点</span>
+                          <span class="vcard-blueprint-sub">点击全屏放大查看红绿灯标注</span>
+                        </span>
+                      </button>
+                    </div>
+                  `
+                  : ''
+              }
               <div class="ammo-note" style="text-align:left; margin-top:8px;">
                 <strong>所属母型：</strong>${escapeHtml(arch?.name ?? '')} · ${escapeHtml(current.ammo_notes)}
               </div>
@@ -383,6 +459,21 @@ function renderQuizView(): string {
         }
       </div>
     </section>
+  `;
+}
+
+function renderLightbox(): string {
+  if (!state.lightbox) return '';
+  return `
+    <div class="lightbox-backdrop" data-action="close-lightbox" role="dialog" aria-modal="true" aria-label="${escapeHtml(state.lightbox.title)}">
+      <div class="lightbox-dialog" data-lightbox-inner="true">
+        <div class="lightbox-head">
+          <span class="lightbox-title">${escapeHtml(state.lightbox.title)}</span>
+          <button class="lightbox-close" data-action="close-lightbox">关闭 (ESC)</button>
+        </div>
+        <img class="lightbox-img" src="${escapeHtml(state.lightbox.url)}" alt="${escapeHtml(state.lightbox.title)}" />
+      </div>
+    </div>
   `;
 }
 
@@ -403,7 +494,7 @@ function render(): void {
           <span class="brand-badge">WT-GUIDE</span>
           <div>
             <h1>战雷陆战弱点速查</h1>
-            <div class="brand-sub">六大母型 + 38 辆高频硬车 · ${escapeHtml(dataset.meta.mode)}</div>
+            <div class="brand-sub">六大母型 + ${vehicles.length} 辆高频硬车 · 14 张蓝图定稿 · ${escapeHtml(dataset.meta.mode)}</div>
           </div>
         </div>
         <nav class="mode-tabs" aria-label="功能模式切换">
@@ -422,7 +513,7 @@ function render(): void {
             <section aria-label="高频硬骨头单车卡">
               <div class="section-head">
                 <h2>第二层：高频硬骨头单车卡</h2>
-                <span class="section-meta">按威胁度与权重排序 · 固定 4 栏一屏看完</span>
+                <span class="section-meta">按威胁度与权重排序 · 带蓝图卡片可直接点开全屏放大</span>
               </div>
               ${
                 filtered.length > 0
@@ -444,6 +535,8 @@ function render(): void {
         <span>${escapeHtml(dataset.meta.note)}</span>
       </footer>
     </main>
+
+    ${renderLightbox()}
   `;
 
   if (wasSearchFocused) {
@@ -465,7 +558,12 @@ function bindEvents(): void {
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === '/' && state.mode === 'lookup') {
+    if (e.key === 'Escape' && state.lightbox) {
+      state.lightbox = null;
+      render();
+      return;
+    }
+    if (e.key === '/' && state.mode === 'lookup' && !state.lightbox) {
       const active = document.activeElement;
       if (active?.tagName !== 'INPUT' && active?.tagName !== 'TEXTAREA') {
         e.preventDefault();
@@ -475,7 +573,33 @@ function bindEvents(): void {
   });
 
   document.addEventListener('click', (e) => {
-    const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-mode],[data-br],[data-nation],[data-arch-tab],[data-jump-vehicle],[data-jump-arch],[data-filter-arch],[data-action]');
+    const target = e.target as HTMLElement;
+
+    // Close lightbox when clicking backdrop or close button (not the image itself)
+    if (state.lightbox) {
+      const closeTrigger = target.closest<HTMLElement>('[data-action="close-lightbox"]');
+      const insideImg = target.closest<HTMLElement>('.lightbox-img');
+      if (closeTrigger && !insideImg) {
+        state.lightbox = null;
+        render();
+        return;
+      }
+    }
+
+    const lightboxBtn = target.closest<HTMLElement>('[data-lightbox-url]');
+    if (lightboxBtn) {
+      const url = lightboxBtn.dataset.lightboxUrl;
+      const title = lightboxBtn.dataset.lightboxTitle ?? '弱点蓝图';
+      if (url) {
+        state.lightbox = { url, title };
+        render();
+        return;
+      }
+    }
+
+    const btn = target.closest<HTMLElement>(
+      '[data-mode],[data-br],[data-nation],[data-arch-tab],[data-jump-vehicle],[data-jump-arch],[data-filter-arch],[data-action]'
+    );
     if (!btn) return;
 
     const mode = btn.dataset.mode;
@@ -527,13 +651,13 @@ function bindEvents(): void {
 
     const jumpVehicle = btn.dataset.jumpVehicle;
     if (jumpVehicle) {
-      // Clear blocking filters so the target vehicle is guaranteed visible
       state.query = '';
       state.myBr = null;
       state.nation = 'ALL';
       state.archetypeFilter = null;
       state.onlySpallLiner = false;
       state.onlyHighThreat = false;
+      state.onlyWithBlueprint = false;
       state.highlightVehicleId = jumpVehicle;
       render();
       const el = document.getElementById(`vehicle-${jumpVehicle}`);
@@ -557,6 +681,9 @@ function bindEvents(): void {
     } else if (action === 'toggle-threat') {
       state.onlyHighThreat = !state.onlyHighThreat;
       render();
+    } else if (action === 'toggle-blueprint') {
+      state.onlyWithBlueprint = !state.onlyWithBlueprint;
+      render();
     } else if (action === 'clear-arch-filter') {
       state.archetypeFilter = null;
       render();
@@ -567,6 +694,7 @@ function bindEvents(): void {
       state.archetypeFilter = null;
       state.onlySpallLiner = false;
       state.onlyHighThreat = false;
+      state.onlyWithBlueprint = false;
       render();
     } else if (action === 'br-dec' && state.myBr !== null) {
       const idx = WT_BR_STEPS.indexOf(state.myBr);

@@ -14,6 +14,7 @@ export interface Archetype {
   visual_cues: string[];
   nations: string[];
   svg_diagram: string;
+  image_url: string;
   frontal_zones: FrontalZone[];
   side_kill_rule: string;
   exceptions: string[];
@@ -38,6 +39,7 @@ export interface Vehicle {
   fallback_combo: string;
   ammo_notes: string;
   svg_override: string | null;
+  image_url?: string | null;
 }
 
 export interface VehiclesDataset {

@@ -8,15 +8,25 @@
   --text: #e6edf5;
   --text-dim: #94a3b8;
   --text-muted: #64748b;
-  --kill: #ef4444;
-  --kill-bg: rgba(239, 68, 68, 0.14);
+
+  /* Unified traffic-light semantics matching the 14 blueprint charts:
+     Green = Kill / Primary weakspot
+     Amber = Disable / Secondary / Caution
+     Red   = Immune / Avoid / Spall Liner warning */
+  --kill: #22c55e;
+  --kill-text: #86efac;
+  --kill-bg: rgba(34, 197, 94, 0.14);
+
   --disable: #f59e0b;
+  --disable-text: #fcd34d;
   --disable-bg: rgba(245, 158, 11, 0.14);
-  --avoid: #64748b;
-  --avoid-bg: rgba(100, 116, 139, 0.16);
+
+  --avoid: #ef4444;
+  --avoid-text: #fca5a5;
+  --avoid-bg: rgba(239, 68, 68, 0.14);
+
   --accent: #38bdf8;
   --accent-bg: rgba(56, 189, 248, 0.14);
-  --ok: #22c55e;
   --radius: 10px;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
@@ -75,9 +85,9 @@ button, input {
   letter-spacing: 0.08em;
   padding: 4px 8px;
   border-radius: 6px;
-  background: var(--disable-bg);
-  color: var(--disable);
-  border: 1px solid rgba(245, 158, 11, 0.4);
+  background: var(--kill-bg);
+  color: var(--kill-text);
+  border: 1px solid rgba(34, 197, 94, 0.4);
 }
 
 .brand h1 {
@@ -161,7 +171,7 @@ button, input {
 }
 
 .search-input:focus {
-  border-color: var(--disable);
+  border-color: var(--kill);
 }
 
 .search-kbd {
@@ -235,13 +245,19 @@ button, input {
 .chip.active {
   background: var(--disable-bg);
   border-color: rgba(245, 158, 11, 0.55);
-  color: var(--disable);
+  color: var(--disable-text);
 }
 
-.chip.chip-kill.active {
+.chip.chip-green.active {
   background: var(--kill-bg);
+  border-color: rgba(34, 197, 94, 0.55);
+  color: var(--kill-text);
+}
+
+.chip.chip-red.active {
+  background: var(--avoid-bg);
   border-color: rgba(239, 68, 68, 0.55);
-  color: #fca5a5;
+  color: var(--avoid-text);
 }
 
 .chip.chip-accent.active {
@@ -339,8 +355,8 @@ button, input {
 }
 
 .arch-tab.active {
-  background: rgba(245, 158, 11, 0.1);
-  border-color: rgba(245, 158, 11, 0.65);
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.65);
 }
 
 .arch-tab-title {
@@ -363,15 +379,16 @@ button, input {
   border-radius: var(--radius);
   padding: 16px;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
 }
 
 .arch-tagline {
   margin: 0 0 10px;
   font-size: 14.5px;
   font-weight: 700;
-  color: #fde68a;
+  color: var(--kill-text);
 }
 
 .arch-cues {
@@ -412,13 +429,13 @@ button, input {
   margin-top: 1px;
 }
 
-.zone-pill-kill { background: var(--kill-bg); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
-.zone-pill-disable { background: var(--disable-bg); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
-.zone-pill-avoid { background: var(--avoid-bg); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+.zone-pill-kill { background: var(--kill-bg); color: var(--kill-text); border: 1px solid rgba(34, 197, 94, 0.45); }
+.zone-pill-disable { background: var(--disable-bg); color: var(--disable-text); border: 1px solid rgba(245, 158, 11, 0.45); }
+.zone-pill-avoid { background: var(--avoid-bg); color: var(--avoid-text); border: 1px solid rgba(239, 68, 68, 0.45); }
 
 .side-rule-box {
-  background: rgba(239, 68, 68, 0.08);
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.32);
   border-radius: 8px;
   padding: 9px 11px;
   font-size: 13px;
@@ -426,7 +443,7 @@ button, input {
 }
 
 .side-rule-box strong {
-  color: #fca5a5;
+  color: var(--kill-text);
 }
 
 .exception-links {
@@ -452,49 +469,57 @@ button, input {
   background: var(--accent-bg);
 }
 
-/* SVG Tactical Diagram */
-.diagram-wrap {
+/* Blueprint Image Showcase (handles 3:4 portrait & 4:3 landscape uniformly) */
+.blueprint-stage {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.tactical-svg {
+.blueprint-frame {
+  position: relative;
   width: 100%;
+  background: #0c141e;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  overflow: hidden;
+  cursor: zoom-in;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  max-height: 460px;
+  padding: 6px;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.blueprint-frame:hover {
+  border-color: var(--accent);
+}
+
+.blueprint-img {
+  max-width: 100%;
+  max-height: 444px;
+  width: auto;
   height: auto;
-  background: #080c11;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  object-fit: contain;
+  display: block;
+  border-radius: 5px;
 }
 
-.svg-view-title {
-  fill: #64748b;
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+.zoom-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: rgba(11, 15, 20, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 6px;
+  pointer-events: none;
 }
-
-.svg-track { fill: #1e293b; stroke: #475569; stroke-width: 1.5; }
-.svg-wheel { fill: #0f172a; stroke: #475569; stroke-width: 1.2; }
-.svg-hull { fill: #1e293b; stroke: #64748b; stroke-width: 1.4; }
-.svg-gun { fill: #94a3b8; stroke: #cbd5e1; stroke-width: 1; }
-.zone-avoid { fill: rgba(100, 116, 139, 0.28); stroke: #64748b; stroke-width: 1.5; }
-.zone-disable { fill: rgba(245, 158, 11, 0.34); stroke: #f59e0b; stroke-width: 1.6; }
-.zone-kill { fill: rgba(239, 68, 68, 0.32); stroke: #ef4444; stroke-width: 1.6; }
-.zone-kill-strong { fill: rgba(239, 68, 68, 0.52); stroke: #f87171; stroke-width: 1.8; }
-
-.svg-label-kill { fill: #fecaca; font-size: 11px; font-weight: 700; }
-.svg-label-disable { fill: #fde68a; font-size: 11px; font-weight: 700; }
-.svg-label-avoid { fill: #94a3b8; font-size: 10.5px; font-weight: 600; }
-.svg-label-mini { fill: #ffffff; font-size: 9.5px; font-weight: 700; }
-.svg-label-muted { fill: #94a3b8; font-size: 10.5px; }
-.svg-step-num { fill: #94a3b8; font-family: var(--mono); font-size: 10px; font-weight: 700; }
-.svg-pointer-kill { stroke: #ef4444; stroke-width: 1.3; stroke-dasharray: 2 2; }
-.svg-pointer-disable { stroke: #f59e0b; stroke-width: 1.3; stroke-dasharray: 2 2; }
-.combo-box { fill: #121923; stroke-width: 1.5; }
-.combo-1, .combo-2 { stroke: rgba(245, 158, 11, 0.55); }
-.combo-3 { stroke: rgba(239, 68, 68, 0.65); }
 
 .diagram-legend {
   display: flex;
@@ -577,7 +602,7 @@ button, input {
   border-radius: 6px;
   background: var(--bg);
   border: 1px solid var(--border-strong);
-  color: var(--disable);
+  color: var(--disable-text);
   flex-shrink: 0;
 }
 
@@ -598,9 +623,9 @@ button, input {
 }
 
 .tag-spall {
-  background: var(--kill-bg);
+  background: var(--avoid-bg);
   border-color: rgba(239, 68, 68, 0.45);
-  color: #fca5a5;
+  color: var(--avoid-text);
   font-weight: 700;
 }
 
@@ -614,10 +639,68 @@ button, input {
   background: var(--accent-bg);
 }
 
+.tag-blueprint {
+  cursor: pointer;
+  background: var(--kill-bg);
+  border-color: rgba(34, 197, 94, 0.45);
+  color: var(--kill-text);
+  font-weight: 700;
+}
+
+.tag-blueprint:hover {
+  filter: brightness(1.12);
+}
+
 .threat-stars {
   color: var(--disable);
   letter-spacing: 1px;
   font-size: 12px;
+}
+
+/* Inline blueprint preview banner inside vehicle card */
+.vcard-blueprint-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 10px 6px 6px;
+  background: #0c141e;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 8px;
+  cursor: zoom-in;
+  text-align: left;
+  transition: border-color 0.14s, background 0.14s;
+}
+
+.vcard-blueprint-btn:hover {
+  border-color: var(--accent);
+  background: #101b29;
+}
+
+.vcard-blueprint-thumb {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.vcard-blueprint-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vcard-blueprint-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.vcard-blueprint-sub {
+  font-size: 11px;
+  color: var(--text-dim);
 }
 
 .combat-rows {
@@ -636,7 +719,7 @@ button, input {
 
 .combat-row.row-primary { border-left-color: var(--kill); }
 .combat-row.row-angled { border-left-color: var(--disable); }
-.combat-row.row-side { border-left-color: #f97316; }
+.combat-row.row-side { border-left-color: #10b981; }
 .combat-row.row-fallback { border-left-color: var(--accent); }
 
 .combat-label {
@@ -648,9 +731,9 @@ button, input {
   color: var(--text-dim);
 }
 
-.row-primary .combat-label { color: #fca5a5; }
-.row-angled .combat-label { color: #fcd34d; }
-.row-side .combat-label { color: #fdba74; }
+.row-primary .combat-label { color: var(--kill-text); }
+.row-angled .combat-label { color: var(--disable-text); }
+.row-side .combat-label { color: #6ee7b7; }
 .row-fallback .combat-label { color: #7dd3fc; }
 
 .ammo-note {
@@ -663,6 +746,71 @@ button, input {
 .alias-line {
   font-size: 11.5px;
   color: var(--text-muted);
+}
+
+/* Lightbox Modal */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(5, 9, 14, 0.92);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.lightbox-dialog {
+  position: relative;
+  max-width: 96vw;
+  max-height: 94vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.lightbox-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.lightbox-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.lightbox-close {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background: var(--avoid-bg);
+  border-color: var(--avoid);
+  color: var(--avoid-text);
+}
+
+.lightbox-img {
+  max-width: 94vw;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: #0c141e;
 }
 
 /* Flashcard Mode */
@@ -719,20 +867,20 @@ button, input {
 
 .btn:hover { background: var(--bg-card-hover); }
 .btn-primary {
-  background: var(--disable);
-  color: #0b0f14;
-  border-color: var(--disable);
+  background: var(--kill);
+  color: #06130b;
+  border-color: var(--kill);
 }
-.btn-primary:hover { filter: brightness(1.06); background: var(--disable); }
+.btn-primary:hover { filter: brightness(1.06); background: var(--kill); }
 .btn-ok {
-  background: rgba(34, 197, 94, 0.16);
+  background: var(--kill-bg);
   border-color: rgba(34, 197, 94, 0.5);
-  color: #86efac;
+  color: var(--kill-text);
 }
 .btn-retry {
-  background: var(--kill-bg);
+  background: var(--avoid-bg);
   border-color: rgba(239, 68, 68, 0.5);
-  color: #fca5a5;
+  color: var(--avoid-text);
 }
 
 .empty-state {

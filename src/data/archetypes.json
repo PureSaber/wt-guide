@@ -11,41 +11,43 @@
     ],
     "nations": ["USSR", "China"],
     "svg_diagram": "soviet_dome",
+    "image_url": "./images/arch-soviet-dome.webp",
     "frontal_zones": [
       { "zone": "首中（驾驶员观察窗）", "priority": "kill", "note": "复合甲与爆反的经典空窗，垂直击穿直通转盘" },
-      { "zone": "首下（LFP）", "priority": "kill", "note": "薄弱平直区，穿后直接引爆底层自动装弹机" },
-      { "zone": "炮塔环 / 炮盾根部", "priority": "disable", "note": "易废炮闩或卡死方向机，低阶平直脸颊可直接穿" },
-      { "zone": "炮塔正面弧面 / 首上爆反", "priority": "avoid", "note": "等效极高且大倾角易跳弹，带内衬车几乎无破片" }
+      { "zone": "首下裤裆（LFP）", "priority": "kill", "note": "薄弱平直区，穿后直接引爆底层自动装弹机" },
+      { "zone": "炮盾两侧 / 炮塔环", "priority": "disable", "note": "先废炮闩或卡死方向机，低阶平直脸颊可直接穿" },
+      { "zone": "复合首上 / 炮塔弧面", "priority": "avoid", "note": "等效极高且大倾角易跳弹，带内衬车几乎无破片" }
     ],
     "side_kill_rule": "瞄准负重轮上方、车体中下部的自动装弹机转盘（或前中段乘员舱），最稳一发殉爆。",
-    "exceptions": ["t-90m", "t-80bvm", "is-3", "is-4m", "object-279"]
+    "exceptions": ["t-90m", "t-80bvm", "ztz99a-vt4a1", "is-3", "object-279"]
   },
   {
     "id": "patton_magach",
     "name": "巴顿 / 马加奇系",
     "short_label": "巴顿/马加奇",
-    "tagline": "优先打硕大指挥官头包或首下平直区，中近距离可穿炮盾两侧",
+    "tagline": "优先打硕大车长包或视角左侧炮塔，首下偏左打，避开首上大倾角",
     "visual_cues": [
       "圆润铸造船型车体与高耸的椭圆形炮塔",
-      "炮塔顶部明显凸起的指挥官观察塔（头包）",
+      "炮塔顶部明显凸起的指挥官观察塔（车长包）",
       "马加奇高阶型车体与炮塔挂满块状反应甲（Blazer ERA）"
     ],
     "nations": ["USA", "Israel", "Germany"],
     "svg_diagram": "patton_magach",
+    "image_url": "./images/arch-patton-magach.webp",
     "frontal_zones": [
-      { "zone": "指挥官观察塔（头包）", "priority": "kill", "note": "装药弹（APHE）绝佳入口，卖头也能直接秒炮塔乘员" },
-      { "zone": "首下平直区（LFP）", "priority": "kill", "note": "无大倾角加成，穿后直击车体乘员与前部弹药" },
-      { "zone": "炮盾两侧平直面", "priority": "disable", "note": "避开炮盾重叠区，打两侧可废炮手或炮闩" },
-      { "zone": "首上弧形中心 / 炮盾正中", "priority": "avoid", "note": "铸造曲面极易魔法跳弹或吃体积甲" }
+      { "zone": "车长包（指挥官观察塔）", "priority": "kill", "note": "装药弹（APHE）绝佳入口，卖头也能直接秒炮塔乘员" },
+      { "zone": "视角左侧炮塔", "priority": "kill", "note": "直通炮手与车长纵轴，中近距离稳定击穿" },
+      { "zone": "炮盾中段 / 首下偏左", "priority": "disable", "note": "先废炮闩；首下车体偏空旷，尽量偏左打乘员" },
+      { "zone": "首上弧形倾角", "priority": "avoid", "note": "铸造曲面极易魔法跳弹或吃体积甲" }
     ],
     "side_kill_rule": "打炮塔下方战斗室中央偏前，一次清空炮手、装填手与车长；车体前侧也常有待发弹药。",
     "exceptions": ["m48a1-m60", "t26e5", "merkava-mk2d"]
   },
   {
     "id": "leopard1_family",
-    "name": "豹 1 系（高机动薄甲）",
+    "name": "豹 1 系（脆皮高机动）",
     "short_label": "豹1系",
-    "tagline": "放弃装甲换机动，正对直接抽首上或压炮塔正面，侧面极薄",
+    "tagline": "放弃装甲换机动，正对直接抽首上（左串烧乘员/右炸主弹药），避开炮盾边缘",
     "visual_cues": [
       "平直尖锐的大倾角首上，几乎没有厚重复合甲鼓包",
       "狭长楔形或圆弧窄炮塔，尾部带长条储物篮",
@@ -53,74 +55,78 @@
     ],
     "nations": ["Germany", "Italy", "France"],
     "svg_diagram": "leopard1_family",
+    "image_url": "./images/arch-leopard1.webp",
     "frontal_zones": [
-      { "zone": "首上右侧（面对视角左侧）", "priority": "kill", "note": "装甲薄且后方紧贴主弹药架与驾驶员，一发入魂" },
-      { "zone": "炮塔正面脸颊", "priority": "kill", "note": "卖头也扛不住同权重穿深，直接打炮手侧" },
-      { "zone": "首下 / 炮盾", "priority": "disable", "note": "炮盾局部有重叠体积甲，尽量错开正中" }
+      { "zone": "视角左侧车体首上", "priority": "kill", "note": "薄甲直通 3 名乘员纵轴，一发串烧" },
+      { "zone": "视角右侧车体首上", "priority": "kill", "note": "后方紧贴主弹药架，打穿高概率直接殉爆" },
+      { "zone": "炮盾边缘重叠区", "priority": "avoid", "note": "存在体积装甲易吞弹，尽量避开炮盾最厚边缘" }
     ],
-    "side_kill_rule": "车体任意中前段皆可轻松击穿，优先打炮塔正下方战斗室或前部弹药架，避免只打中后部空发动机舱。",
+    "side_kill_rule": "全身薄甲，侧面直接抽前中部弹药架与战斗室，避免只打中后部空发动机舱。",
     "exceptions": ["leopard-1"]
   },
   {
     "id": "british_mbt",
-    "name": "英系（百夫长 / 征服者 / 挑战者）",
-    "short_label": "英系主战",
-    "tagline": "炮塔铁头别硬刚，正对死磕首下弹药区，卖头转打炮闩与炮塔环",
+    "name": "英系（百夫长 / 酋长 / 挑战者）",
+    "short_label": "英系卖头车",
+    "tagline": "铁头炮塔绝对别对卖头，正对死磕超大脆皮首下，卖头改打炮根或车长包",
     "visual_cues": [
-      "炮塔正面极厚重（楔形复合甲或厚重铸造炮盾），俯角优秀",
+      "炮塔正面极厚重（楔形复合甲或大倾角铁头），俯角优秀",
       "车体首下宽大且倾角平缓，常为整车最大破绽",
-      "车体两侧挂有厚重的金属侧裙"
+      "机动偏慢，车体两侧挂有厚重的金属侧裙"
     ],
     "nations": ["UK"],
     "svg_diagram": "british_mbt",
+    "image_url": "./images/arch-british-mbt.webp",
     "frontal_zones": [
-      { "zone": "首下（LFP）", "priority": "kill", "note": "英系祖传弱点，薄弱且后方常堆放发射药/弹药架" },
-      { "zone": "炮盾正中 / 主炮根部", "priority": "disable", "note": "卖头时唯一稳定突破口，先废炮闩再压制" },
-      { "zone": "炮塔环（颈部）", "priority": "disable", "note": "百夫长与挑战者颈部均较脆，可瘫痪炮塔" },
-      { "zone": "炮塔正面双颊", "priority": "avoid", "note": "同权重防护天花板，极难击穿" }
+      { "zone": "超大脆皮首下（LFP）", "priority": "kill", "note": "英系祖传弱点，薄弱且后方直通驾驶员与分装发射药" },
+      { "zone": "主炮根部 / 炮管", "priority": "disable", "note": "卖头时最稳先手：先废炮再拉近收割" },
+      { "zone": "车长包", "priority": "disable", "note": "酋长/征服者卖头时的应急补刀点" },
+      { "zone": "重甲炮塔双颊", "priority": "avoid", "note": "同权重卖头天花板，绝不对卖头硬刚" }
     ],
-    "side_kill_rule": "打车体中部炮塔下方战斗室（弹药装药桶与乘员集中在此），穿后极易一发带走。",
+    "side_kill_rule": "打车体中下炮塔下方战斗室（分装发射药与乘员集中在此），穿后极易一发带走。",
     "exceptions": ["churchill-vii", "centurion-conqueror", "challenger-2"]
   },
   {
     "id": "nato_gen3_mbt",
-    "name": "三代北约主战（豹 2 / M1 系）",
+    "name": "三代北约方头（豹 2 / M1 / 勒克莱尔 / 10式）",
     "short_label": "三代北约主战",
-    "tagline": "炮塔脸颊无解，正对首选炮塔环、主炮根部炮闩或首下纵轴",
+    "tagline": "复合炮塔脸颊别碰，正对打炮盾座圈或首下乘员纵轴，侧面打战斗室别只打尾舱",
     "visual_cues": [
-      "巨大楔形或方正复合甲炮塔，带长尾舱（泄压隔板弹药库）",
-      "首上大倾角、首下平直且与炮塔之间有明显颈部缝隙",
+      "巨大楔形或方正复合甲炮塔，带长尾舱（防空爆泄压隔板）",
+      "首上大倾角、首下平直且与炮塔之间有明显颈部座圈",
       "顶配衍生型（Strv 122 / 2A7V）加装首上附加复合甲与防崩落内衬"
     ],
-    "nations": ["Germany", "USA", "Sweden", "Japan", "France"],
+    "nations": ["Germany", "USA", "Sweden", "France", "Japan"],
     "svg_diagram": "nato_gen3_mbt",
+    "image_url": "./images/arch-nato-gen3.webp",
     "frontal_zones": [
-      { "zone": "主炮根部 / 炮闩（Gun Mantlet）", "priority": "disable", "note": "最稳先手：直接废掉主炮和炮手，再从容补刀" },
-      { "zone": "窝弹区 / 炮塔环（Turret Ring）", "priority": "kill", "note": "M1 系核心大弱点，一发常顺带清炮手+车长" },
-      { "zone": "首下（LFP）", "priority": "kill", "note": "优先打乘员纵轴一侧，防被前置油箱/传动吸收弹片" },
-      { "zone": "炮塔正面楔形脸颊", "priority": "avoid", "note": "复合甲最厚区，几乎免疫同级 APFSDS" }
+      { "zone": "视角左侧首下（3 乘员一线）", "priority": "kill", "note": "豹 2 系最稳一发穿三乘员纵轴；M1 系优先打超大座圈脖子" },
+      { "zone": "炮盾与座圈脖子", "priority": "kill", "note": "先废炮再收割，高概率顺带清炮手" },
+      { "zone": "视角右侧首下（防坑）", "priority": "disable", "note": "老手常不满载弹药，右侧首下常为空弹药架" },
+      { "zone": "复合炮塔脸颊", "priority": "avoid", "note": "复合甲最厚区，几乎免疫同级 APFSDS" }
     ],
-    "side_kill_rule": "优先打炮塔正下方战斗室中央清乘员；尾舱有防爆泄压板，单打尾舱只能烧弹药不会直接击毁。",
-    "exceptions": ["strv-122b-plus", "leopard-2a7v", "m1a2-sep", "leopard-2a4"]
+    "side_kill_rule": "优先打炮塔正下方战斗室中部清乘员；尾舱有防爆泄压板，单打尾舱只能烧弹药不会直接击毁。",
+    "exceptions": ["strv-122b-plus", "leopard-2a7v", "m1a2-sep", "leopard-2a4", "leclerc", "type-10"]
   },
   {
     "id": "special_exotic",
-    "name": "特殊异形车 / 重型堡垒",
-    "short_label": "异形重坦/特例",
-    "tagline": "常规规律失效，必须背缝隙/头包，打不穿立刻废炮管断履带绕侧",
+    "name": "特殊异形车 / 非常规布局",
+    "short_label": "异形/特规车",
+    "tagline": "常规规律失效，必须背专属缝隙或布局（如前置引擎/无人炮塔），打不穿先废炮断腿",
     "visual_cues": [
-      "非常规构型：四履带飞碟（279）、无炮塔重坦歼（T95/S坦）、超重堡垒（鼠式）",
-      "或特殊布局：前置发动机（梅卡瓦）、全向加厚二战重坦（虎王/巨无霸）",
-      "正面常规区域几乎全绿转红，容错极低"
+      "非常规布局：前置发动机（梅卡瓦）、无人炮塔（2S38）、无炮塔（S 坦 / T95）",
+      "极端装甲构型：四履带飞碟（279）、超重堡垒（鼠式）、全向加厚二战重坦（巨无霸/虎王）",
+      "盲目按常规部位打极易被引擎/无人区吞掉全部伤害"
     ],
-    "nations": ["USSR", "USA", "Germany", "UK", "Sweden", "Israel"],
+    "nations": ["Israel", "USSR", "USA", "Germany", "UK", "Sweden"],
     "svg_diagram": "special_exotic",
+    "image_url": "./images/arch-special-exotic.webp",
     "frontal_zones": [
-      { "zone": "专属缝隙（机枪口 / 观察塔 / 炮盾垂直面）", "priority": "kill", "note": "点开对应单车卡确认精确像素点" },
-      { "zone": "主炮炮口制退器 / 炮管", "priority": "disable", "note": "兜底第一选择：先废火力再断履带" },
-      { "zone": "正面大面积主装甲", "priority": "avoid", "note": "盲目开火只会暴露位置并吃反手秒杀" }
+      { "zone": "专属高伤区（如梅卡瓦视角右侧 / 2S38 前车体）", "priority": "kill", "note": "避开前置引擎与无人炮塔，点开单车卡看精确标注" },
+      { "zone": "炮塔正中 / 座圈 / 炮管", "priority": "disable", "note": "通用兜底第一枪：先废火力再断履带" },
+      { "zone": "前置引擎黑洞 / 无人炮塔 / 厚重主甲", "priority": "avoid", "note": "命中只会起火或白打，反手吃满血反杀" }
     ],
-    "side_kill_rule": "绕侧后先看发动机位置：常规车打战斗室中央；梅卡瓦等前置引擎车打车体中后部战斗室。",
-    "exceptions": ["m4a3e2-jumbo", "tiger-h1", "maus", "t95", "object-279", "strv-103", "merkava-mk2d"]
+    "side_kill_rule": "绕侧先看布局：梅卡瓦/S 坦打后半段战斗室；2S38 打中前车体避开空车尾；常规重坦打战斗室中央。",
+    "exceptions": ["merkava-mk2d", "2s38", "strv-103", "object-279", "maus", "t95", "m4a3e2-jumbo"]
   }
 ]
